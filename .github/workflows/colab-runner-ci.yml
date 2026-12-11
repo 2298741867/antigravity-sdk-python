@@ -1,0 +1,29 @@
+name: Colab Runner CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "colab_runner.py"
+      - "colab_runner_test.py"
+      - ".github/workflows/colab-runner-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "colab_runner.py"
+      - "colab_runner_test.py"
+      - ".github/workflows/colab-runner-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run colab_runner unit tests
+        run: python -m unittest colab_runner_test.py -v
