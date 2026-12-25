@@ -2,7 +2,9 @@
 # Licensed under the Apache License, Version 2.0 (the "License");
 # http://www.apache.org/licenses/LICENSE-2.0
 
-import subprocess, sys
+import subprocess
+import sys
+
 
 def run_on_colab(code: str, session: str = "work", timeout: int = 180) -> str:
     proc = subprocess.run(
